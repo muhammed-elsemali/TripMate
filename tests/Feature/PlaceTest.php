@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Enums\Area;
 use App\Enums\Category;
 use App\Enums\PriceLevel;
 use App\Models\Place;

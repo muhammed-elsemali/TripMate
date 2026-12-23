@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\RoutePreference;
+use App\Models\Hub;
 use App\Models\Place;
 use App\Services\RoutePlanner;
 use App\Services\Routing\Graph;
@@ -158,7 +159,7 @@ class TripBuilderTest extends TestCase
     public function test_walking_up_the_galata_hill_is_slower_than_walking_down(): void
     {
         $planner = app(RoutePlanner::class);
-        $karakoy = 'hub:'.\App\Models\Hub::where('slug', 'karakoy')->value('id');
+        $karakoy = 'hub:'.Hub::where('slug', 'karakoy')->value('id');
         $tower = Graph::placeKey(Place::where('slug', 'galata-kulesi')->first());
 
         $up = $planner->planBetween($karakoy, $tower, RoutePreference::LeastWalking);

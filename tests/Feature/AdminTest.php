@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\AdminAction;
 use App\Models\AssistantGap;
+use App\Models\Hub;
 use App\Models\Phrase;
 use App\Models\Place;
 use App\Models\PlaceHub;
@@ -197,7 +198,7 @@ class AdminTest extends TestCase
 
         $after = PlaceHub::where('place_id', $place->id)->pluck('hub_id')->sort()->values();
         $this->assertNotEquals($before, $after);
-        $this->assertContains(\App\Models\Hub::where('slug', 'taksim')->value('id'), $after->all());
+        $this->assertContains(Hub::where('slug', 'taksim')->value('id'), $after->all());
         $this->assertSame($othersBefore, PlaceHub::where('place_id', '!=', $place->id)->count());
         $this->assertSame('miniaturk', $place->fresh()->slug); // slug never changes when editing
     }

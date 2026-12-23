@@ -8,6 +8,7 @@ use App\Models\Place;
 use App\Services\AirportTrips;
 use App\Services\RoutePlanner;
 use App\Services\Routing\Graph;
+use App\Support\Duration;
 use App\Support\LeaveBy;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -69,7 +70,7 @@ class QuickRouteTest extends TestCase
         $this->get('/route?from=place:ayasofya&to=place:galata-kulesi&pref=cheapest')
             ->assertOk()
             ->assertSee('Cheapest')
-            ->assertSee(\App\Support\Duration::format($route->totalMinutes));
+            ->assertSee(Duration::format($route->totalMinutes));
     }
 
     public function test_typed_names_redirect_to_a_clean_shareable_link(): void

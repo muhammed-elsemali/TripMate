@@ -10,7 +10,6 @@ use App\Services\Trips\TripPlan;
 use App\Services\Trips\TripStop;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Collection;
 
 /**
  * TripBuilder — builds a half-day or full-day plan for a mood.
@@ -36,7 +35,7 @@ use Illuminate\Support\Collection;
  */
 class TripBuilder
 {
-    /** @var array<string, array<string, ?Route>> cached routes: $matrix[fromKey][toKey] */
+    /** @var array<string, array<string, ?Route>> cached routes:[fromKey][toKey] */
     private array $matrix = [];
 
     /** How many matching places were skipped because they are too far (for the reasons). */

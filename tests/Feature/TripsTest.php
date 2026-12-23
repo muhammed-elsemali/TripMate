@@ -5,7 +5,9 @@ namespace Tests\Feature;
 use App\Models\Link;
 use App\Models\Trip;
 use App\Models\User;
+use App\Support\Duration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
 /**
@@ -24,7 +26,7 @@ class TripsTest extends TestCase
         $this->seed(); // places + transport graph
     }
 
-    private function saveAs(User $user): \Illuminate\Testing\TestResponse
+    private function saveAs(User $user): TestResponse
     {
         return $this->actingAs($user)->post('/trips', $this->planQuery);
     }
@@ -163,7 +165,7 @@ class TripsTest extends TestCase
         $firstLegMinutes = $before['stops'][0]['route']['legs'][0]['minutes'];
         $this->actingAs($user)->withSession(['locale' => 'en'])->get("/trips/{$trip->id}")
             ->assertOk()
-            ->assertSee(\App\Support\Duration::format($firstLegMinutes))
+            ->assertSee(Duration::format($firstLegMinutes))
             ->assertDontSee('99 min');
     }
 

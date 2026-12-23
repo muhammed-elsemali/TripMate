@@ -11,6 +11,7 @@ use App\Models\Place;
 use App\Services\RoutePlanner;
 use App\Services\Routing\Graph;
 use App\Services\Routing\Leg;
+use App\Services\Routing\Route;
 use App\Services\TripBuilder;
 use App\Support\Duration;
 use App\Support\Fare;
@@ -357,7 +358,7 @@ class RuleBasedAssistant implements AssistantInterface
     }
 
     /** The "route" card shown under an answer. */
-    private function routeCard(\App\Services\Routing\Route $route, string $from, string $to, string $toCode): array
+    private function routeCard(Route $route, string $from, string $to, string $toCode): array
     {
         return [
             'type' => 'route',

@@ -65,10 +65,8 @@ class Turkish
             (bool) preg_match('/[.\/\-0-9]/u', $name) => 'abbreviation or punctuation',
             ! preg_match('/\p{L}$/u', $name) => 'does not end with a letter',
             $lastVowel === null => 'no clear vowel',
-            in_array($last, [...self::BACK_UNROUNDED, ...self::FRONT_UNROUNDED, ...self::BACK_ROUNDED, ...self::FRONT_ROUNDED], true)
-                => 'ends with a vowel (y/n buffer letter unknown)',
-            $last === 'l' && in_array($lastVowel, [...self::BACK_UNROUNDED, ...self::BACK_ROUNDED], true)
-                => 'soft "l" may break vowel harmony',
+            in_array($last, [...self::BACK_UNROUNDED, ...self::FRONT_UNROUNDED, ...self::BACK_ROUNDED, ...self::FRONT_ROUNDED], true) => 'ends with a vowel (y/n buffer letter unknown)',
+            $last === 'l' && in_array($lastVowel, [...self::BACK_UNROUNDED, ...self::BACK_ROUNDED], true) => 'soft "l" may break vowel harmony',
             default => null,
         };
     }

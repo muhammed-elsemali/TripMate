@@ -8,6 +8,7 @@ use App\Models\Link;
 use App\Models\Place;
 use App\Models\PlaceHub;
 use App\Services\RoutePlanner;
+use App\Services\Routing\Graph;
 use Illuminate\Console\Command;
 
 /**
@@ -67,9 +68,9 @@ class TransportCheck extends Command
         // 4. Airports: every airport → every place, and every place → every airport.
         $airportPairs = 0;
         foreach (Hub::airports()->orderBy('slug')->get() as $airport) {
-            $key = \App\Services\Routing\Graph::hubKey($airport);
+            $key = Graph::hubKey($airport);
             foreach ($places as $place) {
-                $placeKey = \App\Services\Routing\Graph::placeKey($place);
+                $placeKey = Graph::placeKey($place);
                 $airportPairs += 2;
                 if ($planner->planBetween($key, $placeKey, RoutePreference::Fastest) === null) {
                     $problems[] = "No route: {$airport->slug} → {$place->slug}";

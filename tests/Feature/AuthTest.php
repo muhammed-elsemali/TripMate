@@ -57,7 +57,7 @@ class AuthTest extends TestCase
             'password' => 'short',
             'password_confirmation' => 'different',
         ])->assertRedirect('/register')
-          ->assertSessionHasErrors(['name', 'email', 'password']);
+            ->assertSessionHasErrors(['name', 'email', 'password']);
 
         $this->assertGuest();
     }

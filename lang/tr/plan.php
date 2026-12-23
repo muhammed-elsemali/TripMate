@@ -14,7 +14,7 @@ return [
         'fastest' => 'Yolda daha az zaman',
         'cheapest' => 'Daha az ücretli biniş',
         'least_walking' => 'Ayaklara daha rahat',
-        'fewest_transfers' => 'Ağır bavulla: en az aktarma, sonra daha az yürüme'
+        'fewest_transfers' => 'Ağır bavulla: en az aktarma, sonra daha az yürüme',
     ],
     'order_reason' => [
         'fastest' => 'Duraklar, yolda en az zaman geçirilen sırayla dizildi.',

@@ -7,10 +7,12 @@ use App\Enums\RoutePreference;
 use App\Models\AssistantGap;
 use App\Models\Hub;
 use App\Models\Place;
+use App\Models\User;
 use App\Services\Assistant\AssistantReply;
 use App\Services\Assistant\RuleBasedAssistant;
 use App\Services\RoutePlanner;
 use App\Services\Routing\Graph;
+use App\Support\Duration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
@@ -100,8 +102,8 @@ class AssistantTest extends TestCase
 
         $card = $reply->cards[0];
         $this->assertSame('route', $card['type']);
-        $this->assertSame(\App\Support\Duration::format($expected->totalMinutes), $card['minutes']);
-        $this->assertSame(\App\Support\Duration::format($expected->walkingMinutes), $card['walking']);
+        $this->assertSame(Duration::format($expected->totalMinutes), $card['minutes']);
+        $this->assertSame(Duration::format($expected->walkingMinutes), $card['walking']);
         $this->assertSame($expected->transfers, $card['transfers']);
         $this->assertCount(count($expected->legs), $card['legs']);
         $this->assertSame(route('driver.show', 'place:galata-kulesi'), $card['driver_url']);
@@ -293,7 +295,7 @@ class AssistantTest extends TestCase
         sort($columns);
         $this->assertSame(['created_at', 'handled_at', 'id', 'locale', 'text'], $columns);
 
-        $this->actingAs(\App\Models\User::factory()->create())
+        $this->actingAs(User::factory()->create())
             ->withSession(['locale' => 'tr'])
             ->post('/assistant/ask', ['message' => 'yarın hava nasıl']);
         $this->post('/assistant/ask', ['message' => 'Tell me about Galata Tower']); // answered → not a gap

@@ -14,7 +14,7 @@ return [
         'fastest' => 'Less time on the way',
         'cheapest' => 'Fewer paid rides',
         'least_walking' => 'Easier on the feet',
-        'fewest_transfers' => 'Heavy luggage: as few changes as possible, then less walking'
+        'fewest_transfers' => 'Heavy luggage: as few changes as possible, then less walking',
     ],
     'order_reason' => [
         'fastest' => 'Stops are in the order with the least travel time.',

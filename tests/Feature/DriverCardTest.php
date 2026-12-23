@@ -32,7 +32,7 @@ class DriverCardTest extends TestCase
             if ($dative === null) {
                 $this->assertSame("Merhaba, gitmek istediğim yer: {$name}", $sentence, $name);
             } else {
-                $this->assertMatchesRegularExpression("/^".preg_quote($name, '/')."'[ae]$/u", $dative, $name);
+                $this->assertMatchesRegularExpression('/^'.preg_quote($name, '/')."'[ae]$/u", $dative, $name);
                 $this->assertSame("Merhaba, {$dative} gitmek istiyorum.", $sentence, $name);
             }
         }
@@ -71,7 +71,7 @@ class DriverCardTest extends TestCase
         $html = $this->get('/driver/hub:taksim')->getContent();
 
         // The Turkish sentence is in the HTML itself, not added by a script.
-        $this->assertStringContainsString("Merhaba, Taksim&#039;e gitmek istiyorum.", $html);
+        $this->assertStringContainsString('Merhaba, Taksim&#039;e gitmek istiyorum.', $html);
         $this->assertStringNotContainsString('class="tabbar"', $html);
         $this->assertStringNotContainsString('class="site-header"', $html);
         $this->assertStringContainsString('data-wake-lock', $html);

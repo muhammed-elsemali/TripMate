@@ -35,7 +35,7 @@ class TurkishTest extends TestCase
     public function test_risky_names_get_no_suffix(): void
     {
         foreach (['Ayasofya', 'Galata Kulesi', 'Topkapı Sarayı', 'Eminönü', 'Sirkeci', 'Kapalıçarşı',
-                     'Rahmi M. Koç Müzesi', 'Beyazıt-Kapalıçarşı', 'Boğaziçi Ü./Hisarüstü', 'İstiklal', 'Kemal'] as $name) {
+            'Rahmi M. Koç Müzesi', 'Beyazıt-Kapalıçarşı', 'Boğaziçi Ü./Hisarüstü', 'İstiklal', 'Kemal'] as $name) {
             $this->assertNull(Turkish::dative($name), $name);
         }
     }

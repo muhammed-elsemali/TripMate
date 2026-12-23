@@ -103,7 +103,7 @@ php artisan view:cache
 | Result | all passed |
 | Time | about **17 s** (`php artisan test`, in-memory SQLite) |
 
-## 7. Not measured (be honest in the presentation)
+## 7. Not measured
 
 - **Lighthouse scores**: not measured. See README → "Lighthouse" for how to run it.
 - Real phone speed over mobile internet: not measured.

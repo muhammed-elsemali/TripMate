@@ -4,12 +4,13 @@ namespace App\Providers;
 
 use App\Contracts\AssistantInterface;
 use App\Models\Trip;
+use App\Models\User;
 use App\Policies\TripPolicy;
 use App\Services\Assistant\RuleBasedAssistant;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -37,7 +38,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Trip::class, TripPolicy::class);
 
         // Admin area: only users with is_admin = true (see app/Http/Middleware/EnsureAdmin.php).
-        Gate::define('access-admin', fn (\App\Models\User $user) => $user->is_admin === true);
+        Gate::define('access-admin', fn (User $user) => $user->is_admin === true);
         RateLimiter::for('admin', fn (Request $request) => Limit::perMinute(120)->by($request->user()?->id ?: $request->ip()));
 
         // Assistant: at most 30 messages per minute per visitor (IP address).

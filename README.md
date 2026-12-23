@@ -2,6 +2,23 @@
 
 **Istanbul, in your language.** TripMate is a travel web app for Arabic, Turkish and English speakers who visit or study in Istanbul. You can install it on your phone as a PWA. It started as a university graduation project.
 
+![TripMate home page in Arabic](docs/screenshots/home-desktop.jpg)
+
+| Home (Arabic) | Trip plan | Travel phrases |
+|---|---|---|
+| ![Home page on a phone](docs/screenshots/home-mobile.jpg) | ![A planned day on a phone](docs/screenshots/plan-mobile.jpg) | ![Travel phrases on a phone](docs/screenshots/phrases-mobile.jpg) |
+
+<details>
+<summary>More screenshots</summary>
+
+![Places in Istanbul](docs/screenshots/places-desktop.jpg)
+
+![A planned day](docs/screenshots/plan-desktop.jpg)
+
+</details>
+
+**Tech stack:** Laravel 13, PHP 8.4, MySQL, Blade, plain CSS and vanilla JavaScript. 280 automated tests.
+
 What you can do:
 
 - **Places:** 24 famous places, with search and filters.
@@ -24,7 +41,7 @@ All times and prices are **approximate**.
 
 | Tool | Version | Check with |
 |---|---|---|
-| PHP | 8.3 or newer | `php -v` |
+| PHP | 8.4.1 or newer, with the GD extension | `php -v` |
 | Composer | 2.x | `composer -V` |
 | MySQL | 8 or newer | `mysql --version` |
 | Git | any | `git --version` |
@@ -41,7 +58,7 @@ brew services start mysql
 ## 2. First-time setup
 
 ```bash
-git clone <repo-url> TripMate
+git clone https://github.com/muhammed-elsemali/TripMate.git
 cd TripMate
 composer install
 cp .env.example .env
@@ -103,7 +120,7 @@ Open <http://localhost:8000>. The app opens in Arabic. Switch the language with 
 | `public/images` | photos of the places and the Home photo |
 | `public/manifest.webmanifest`, `public/sw.js` | PWA: install on the phone, offline pages |
 | `tests/` | automatic tests |
-| `docs/` | architecture, security, evaluation, checklists |
+| `docs/` | architecture, security, evaluation, sources |
 
 **Adding UI text:** write the English text in the view, for example `{{ __('Places') }}`. Then add the same key with its translation to **all three** files in `lang/`.
 
@@ -223,3 +240,7 @@ All tests must pass before every commit. They cover:
 - the PWA files;
 - the quick route, "my base", the traveller type and the guides;
 - the photos of the places.
+
+## Author
+
+Built by **Muhammed El Semali** — [GitHub](https://github.com/muhammed-elsemali) · [LinkedIn](https://www.linkedin.com/in/muhammed-elsemali)
